@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load seo_tags %}
+{% block title %}{{ post.title }} · Code Secure Academy{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt }}{% endblock %}
+{% block og_image %}{% if post.display_cover_image %}<meta property="og:image" content="{{ post.display_cover_image }}">{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block jsonld %}{% blogposting_jsonld post %}{% endblock %}
+{% block content %}
+<article>
+  <section class="blog-post-head">
+    <div class="container" style="max-width:820px;">
+      {% if not post.is_published %}<div class="glass-panel alert">Draft preview: only staff can see this post.</div>{% endif %}
+      <a class="blog-cat" href="{% url 'blog:post_list' %}?topic={{ post.category }}#posts">{{ post.get_category_display }}</a>
+      <h1>{{ post.title }}</h1>
+      <p class="lead">{{ post.excerpt }}</p>
+      <p class="blog-meta">
+        <strong>{{ post.author_name }}</strong>{% if post.author_role %}, {{ post.author_role }}{% endif %}
+        · {{ post.published_at|date:"F j, Y" }} · {{ post.read_minutes }} min read
+      </p>
+    </div>
+  </section>
+
+  {% if post.display_cover_image %}
+  <div class="container" style="max-width:980px;"><img class="blog-post-cover" src="{{ post.display_cover_image }}" alt=""></div>
+  {% endif %}
+
+  <section>
+    <div class="container blog-post-layout">
+      {% if post.toc %}
+      <aside class="blog-toc">
+        <h4>On this page</h4>
+        <ol>{% for anchor, text in post.toc %}<li><a href="#{{ anchor }}">{{ text }}</a></li>{% endfor %}</ol>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText(location.href.split('#')[0]);this.textContent='Link copied'">Copy link</button>
+      </aside>
+      {% endif %}
+      <div class="blog-body">{{ post.body_html }}</div>
+    </div>
+  </section>
+</article>
+
+<section>
+  <div class="container">
+    <div class="glass-panel blog-cta">
+      <h2>Ready to learn by building?</h2>
+      <p>Pick a track, join a cohort and learn alongside people who are serious about tech.</p>
+      <a class="btn btn-primary" href="{% url 'cohorts:track_list' %}">View tracks and enroll</a>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section>
+  <div class="container">
+    <div class="blog-related-head"><h2>Keep reading</h2><a href="{% url 'blog:post_list' %}">Every post &rsaquo;</a></div>
+    <div class="grid grid-3 blog-grid">
+      {% for post in related %}{% include "blog/_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

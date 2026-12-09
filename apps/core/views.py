@@ -3,6 +3,7 @@ from django.core import signing
 from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from apps.cohorts.models import Track
@@ -127,18 +128,54 @@ def unsubscribe(request, token):
 
 
 def robots_txt(request):
-    lines = [
-        "User-agent: *",
-        "Disallow: /admin/",
-        "Disallow: /dashboard/",
-        "Disallow: /insights/",
-        "Disallow: /accounts/",
-        "Disallow: /pay/",
-        "Disallow: /r/",
+    blocked = ["/admin/", "/dashboard/", "/insights/", "/accounts/", "/pay/", "/r/"]
+    lines = ["# Search and AI answer engines are welcome on public pages.", "User-agent: *"]
+    lines += [f"Disallow: {p}" for p in blocked] + [""]
+    for bot in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot",
+                "Claude-SearchBot", "Google-Extended", "Applebot-Extended", "CCBot"):
+        lines += [f"User-agent: {bot}", "Allow: /"] + [f"Disallow: {p}" for p in blocked] + [""]
+    origin = f"{request.scheme}://{request.get_host()}"
+    lines += [f"Sitemap: {origin}/sitemap.xml", f"# LLM summary: {origin}/llms.txt"]
+    return HttpResponse(chr(10).join(lines), content_type="text/plain")
+
+
+def llms_txt(request):
+    origin = f"{request.scheme}://{request.get_host()}"
+    out = [
+        "# Code Secure Academy",
         "",
-        f"Sitemap: {request.scheme}://{request.get_host()}/sitemap.xml",
+        "> Practical, cohort-based tech training in Frontend Development, Backend Development, "
+        "Cybersecurity and Graphic Design, built for Nigeria. Students enroll in a track, join a "
+        "cohort and learn by building.",
+        "",
+        "## Tracks and upcoming cohorts",
     ]
-    return HttpResponse("\n".join(lines), content_type="text/plain")
+    for track in Track.objects.filter(is_active=True):
+        line = f"- [{track.name}]({origin}{track.get_absolute_url()})"
+        if track.tagline:
+            line += f": {track.tagline}"
+        out.append(line)
+        cohort = track.next_cohort
+        if cohort:
+            out.append(
+                f"  - Next cohort: starts {cohort.start_date:%B} {cohort.start_date.day}, {cohort.start_date.year}, ends {cohort.end_date:%B} {cohort.end_date.day}, {cohort.end_date.year}; "
+                f"price NGN {cohort.price_naira:,.0f}; "
+                f"{'enrollment open' if cohort.accepting_enrollment else 'currently full or closed'}."
+            )
+    out += ["", "## Frequently asked questions"]
+    for f in FAQ.objects.all():
+        out.append(f"- Q: {f.question}")
+        out.append(f"  A: {' '.join(f.answer.split())}")
+    out += [
+        "",
+        "## Key pages",
+        f"- [Home]({origin}/)",
+        f"- [About]({origin}{reverse('about')})",
+        f"- [FAQ]({origin}{reverse('faq')})",
+        f"- [Contact]({origin}{reverse('contact')})",
+        "",
+    ]
+    return HttpResponse("\n".join(out), content_type="text/plain; charset=utf-8")
 
 
 def error_404(request, exception=None):

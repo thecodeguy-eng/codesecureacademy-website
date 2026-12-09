@@ -1,97 +1,129 @@
 {% extends "base.html" %}
 {% block title %}Terms of Service · Code Secure Academy{% endblock %}
+{% block meta_description %}The terms for using Code Secure Academy: accounts, cohort enrollment, payments, refunds, the marketplace, community rules and more.{% endblock %}
 {% block content %}
 <section>
   <div class="container">
-    <div class="glass-panel legal-doc">
-      <span class="eyebrow">Legal</span>
-      <h1>Terms of Service</h1>
-      <p class="updated">Last updated: {% now "F j, Y" %}</p>
+    <div class="legal-layout">
+      <aside class="legal-toc">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#acceptance">Acceptance</a></li>
+          <li><a href="#accounts">Accounts</a></li>
+          <li><a href="#cohorts">Cohort enrollment</a></li>
+          <li><a href="#schedule">Schedule changes</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#refunds">Refunds</a></li>
+          <li><a href="#marketplace">Marketplace</a></li>
+          <li><a href="#community">Community and reviews</a></li>
+          <li><a href="#ip">Intellectual property</a></li>
+          <li><a href="#conduct">Prohibited conduct</a></li>
+          <li><a href="#termination">Termination</a></li>
+          <li><a href="#liability">Liability</a></li>
+          <li><a href="#law">Governing law</a></li>
+          <li><a href="#changes">Changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </aside>
 
-      <div class="disclaimer">
-        <strong>Template notice:</strong> this is a starting-point draft, not legal advice.
-        The refund window in Section 4 and the marketplace terms in Section 5 are
-        placeholders. Confirm the real policy internally and have this reviewed by a
-        Nigerian lawyer before launch.
+      <div class="glass-panel legal-doc">
+        <span class="eyebrow">Legal</span>
+        <h1>Terms of Service</h1>
+        <p class="updated">Effective December 9, 2026</p>
+
+        <div class="summary">
+          <strong>In short:</strong> enrolling holds your seat for a specific cohort. Payments run through Paystack.
+          Be respectful in our community, do not share paid content, and we will tell you promptly if dates change.
+        </div>
+
+        <h2 id="acceptance">1. Acceptance of these terms</h2>
+        <p>By creating an account, enrolling, buying or selling on the marketplace, or otherwise using Code Secure
+        Academy ("CSA", "we", "us"), you agree to these Terms and our
+        <a href="{% url 'privacy_policy' %}">Privacy Policy</a>. If you do not agree, please do not use the service.
+        You must be 18 or older, or use the service with a parent or guardian's involvement.</p>
+
+        <h2 id="accounts">2. Your account</h2>
+        <p>Give us accurate information and keep your login secure. You are responsible for all activity on your
+        account, so tell us immediately if you suspect unauthorized access. One person, one account: do not share
+        your login.</p>
+
+        <h2 id="cohorts">3. Cohort enrollment</h2>
+        <p>Enrolling in a track reserves your seat in a specific cohort, at the dates and price shown at checkout.
+        Prices are in Nigerian Naira (₦) and processed through Paystack. While your payment is confirming, your seat
+        is held temporarily and is released if payment fails or is not completed. A payment that goes through,
+        including a slower bank transfer, is never affected by the hold expiring.</p>
+        <p>Seats are limited. If a cohort is full you can join the waitlist, and joining the waitlist does not
+        guarantee a seat.</p>
+
+        <h2 id="schedule">4. Schedule changes</h2>
+        <p>We plan each cohort carefully, but start dates, enrollment deadlines and schedules can change. If they do,
+        we will notify you by email at the address on your account and update the website. If new dates do not work for
+        you, contact us and we will work with you on your options, which may include moving to another cohort or
+        requesting a refund under Section 6.</p>
+
+        <h2 id="payments">5. Payments</h2>
+        <p>All payments are handled by Paystack and are subject to its terms. We do not store your card details.
+        Make sure the amount shown at checkout is what you expect before you pay. If a payment is charged but your
+        enrollment does not show as confirmed, email us with your transaction reference and we will sort it out.</p>
+
+        <h2 id="refunds">6. Refunds</h2>
+        <p>Refund requests made at least 7 days before a cohort's start date are eligible for a full refund. Once a
+        cohort has started, refunds are not available except where the law requires it or where we cancel the cohort,
+        in which case you will receive a full refund or a transfer to another cohort. Approved refunds go back to the
+        original payment method and can take several business days to appear.</p>
+
+        <h2 id="marketplace">7. Marketplace</h2>
+        <p>Where the CSA Marketplace is available, it connects independent sellers, approved by CSA, with buyers. CSA is a platform, not the
+        seller. Each listing is the responsibility of the seller who created it. CSA takes a 10% commission on
+        marketplace sales, split automatically at checkout through Paystack.</p>
+        <p>Delivering a digital product, performing a service or shipping an item is between the buyer and the seller.
+        If a seller does not fulfil an order, contact us and we will help where we reasonably can, but CSA is not liable
+        for a seller's conduct or the quality of what they sell. Sellers must only list things they have the right to
+        sell and must describe them honestly.</p>
+
+        <h2 id="community">8. Community, WhatsApp groups and reviews</h2>
+        <ul>
+          <li><strong>WhatsApp groups</strong> are for cohort communication. Harassment, spam, or sharing group content outside the group without consent can get you removed from the group and the cohort, without a refund.</li>
+          <li><strong>Reviews</strong> are limited to one per completed purchase, are moderated before they are published, and must be honest and relevant. We can reject or remove reviews that are abusive, fake or off-topic.</li>
+          <li><strong>Content you submit</strong> stays yours, but you give us a licence to display it on the platform for as long as it is published.</li>
+        </ul>
+
+        <h2 id="ip">9. Intellectual property</h2>
+        <p>Course materials, blog posts, videos, branding and site content belong to CSA or the relevant instructor or
+        author. They are licensed to you for personal, non-commercial learning. Do not copy, resell, redistribute or
+        republish them without written permission. You may share a link to our public pages and blog posts.</p>
+
+        <h2 id="conduct">10. Prohibited conduct</h2>
+        <ul>
+          <li>Sharing your account or paid course access with people who have not paid</li>
+          <li>Harassment, hate speech or abusive behaviour toward staff, instructors or other students</li>
+          <li>Trying to get around payment, security or moderation systems, or interfering with the site</li>
+          <li>Posting false, misleading, infringing or unlawful content</li>
+          <li>Using the platform for fraud or to collect other people's data</li>
+        </ul>
+
+        <h2 id="termination">11. Suspension and termination</h2>
+        <p>We may suspend or end accounts that break these terms, at our discretion, without a refund where the
+        breach involves fraud or abuse. You can close your account at any time by contacting us.</p>
+
+        <h2 id="liability">12. Disclaimers and limit of liability</h2>
+        <p>The platform is provided "as is" and "as available". We work hard to keep it running but do not promise it
+        will always be uninterrupted or error-free. We do not guarantee specific outcomes, such as a job, from
+        completing a track. To the extent the law allows, CSA's total liability to you is limited to the amount you
+        paid us in the 12 months before the claim. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+        <h2 id="law">13. Governing law</h2>
+        <p>These terms are governed by the laws of the Federal Republic of Nigeria. We would like to resolve any
+        dispute informally first, so please contact us before taking formal steps.</p>
+
+        <h2 id="changes">14. Changes to these terms</h2>
+        <p>We may update these terms as the platform evolves. We will update the date at the top, and for material
+        changes we will notify you by email. Continuing to use the service after a change means you accept the
+        updated terms.</p>
+
+        <h2 id="contact">15. Contact</h2>
+        <p><a href="mailto:hello@codesecureacademy.com">hello@codesecureacademy.com</a></p>
       </div>
-
-      <h2>1. Acceptance of terms</h2>
-      <p>By creating an account or making a payment on Code Secure Academy ("CSA", "we",
-      "us"), you agree to these Terms of Service and our
-      <a href="{% url 'privacy_policy' %}">Privacy Policy</a>.</p>
-
-      <h2>2. Accounts</h2>
-      <p>You're responsible for keeping your login credentials secure and for all
-      activity under your account. Tell us immediately if you suspect unauthorized
-      access.</p>
-
-      <h2>3. Cohort enrollment</h2>
-      <p>Enrolling in a track reserves your seat for that specific cohort's dates and
-      price, shown at checkout. Prices are in Nigerian Naira (₦) and processed via
-      Paystack. A seat is temporarily held while your payment is confirming and is
-      released if payment fails or is not completed. This does not affect a payment
-      that goes through, including slower bank transfers still being confirmed.</p>
-
-      <h2>4. Refunds</h2>
-      <p><em>[Placeholder: confirm CSA's actual refund policy before launch.]</em>
-      Refund requests made at least 7 days before a cohort's start date are eligible for
-      a full refund. No refunds are available once a cohort has started, except where
-      required by law.</p>
-
-      <h2>5. Marketplace</h2>
-      <p>CSA Marketplace connects independent sellers (students or outside sellers,
-      approved by CSA) with buyers. CSA is a platform facilitator, not the seller.
-      Each listing is the responsibility of the seller who created it. CSA takes a 10%
-      commission on marketplace sales, automatically split at checkout via Paystack.
-      Fulfillment of a marketplace order (delivering a digital product, performing a
-      service, shipping merch) is between the buyer and seller; contact us if a seller
-      doesn't fulfil an order and we'll assist where we reasonably can, but CSA is not
-      liable for a seller's conduct or the quality of what they sell.</p>
-
-      {% comment %}
-      <h2>6. WhatsApp groups</h2>
-      <p>Cohort WhatsApp groups are for cohort-related communication. Be respectful:
-      harassment, spam, or sharing group content outside the group without consent can
-      get you removed from the group and the cohort without a refund.</p>
-      {% endcomment %}
-
-      <h2>7. Reviews</h2>
-      <p>You may leave one review per completed purchase. Reviews are moderated before
-      publishing and must be honest and relevant. We can reject or remove reviews that
-      are abusive, fake, or off-topic.</p>
-
-      <h2>8. Intellectual property</h2>
-      <p>Course materials remain the property of CSA (or the relevant instructor) and are
-      licensed to you for personal, non-commercial use. Don't redistribute, resell, or
-      publicly republish course materials without permission.</p>
-
-      <h2>9. Prohibited conduct</h2>
-      <ul>
-        <li>Sharing your account or course access with people who haven't paid</li>
-        <li>Harassment, hate speech, or abusive behaviour toward staff, instructors, or
-        other students</li>
-        <li>Attempting to circumvent payment, security, or moderation systems</li>
-      </ul>
-
-      <h2>10. Termination</h2>
-      <p>We may suspend or terminate accounts that violate these terms, at our
-      discretion, without refund where the violation involves fraud or abuse.</p>
-
-      <h2>11. Limitation of liability</h2>
-      <p>The platform is provided "as is". We don't guarantee specific outcomes (e.g. job
-      placement) from completing a track. To the extent permitted by law, CSA's total
-      liability to you is limited to the amount you paid us in the 12 months before the
-      claim.</p>
-
-      <h2>12. Governing law</h2>
-      <p>These terms are governed by the laws of the Federal Republic of Nigeria.</p>
-
-      <h2>13. Changes</h2>
-      <p>We may update these terms as the platform evolves. Continued use after a change
-      means you accept the updated terms.</p>
-
-      <h2>14. Contact</h2>
-      <p><a href="mailto:info@codesecureacademy.com">info@codesecureacademy.com</a></p>
     </div>
   </div>
 </section>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blog · Code Secure Academy{% endblock %}
+{% block meta_description %}News from Code Secure Academy: cohort events, partnerships, product updates and guides for learning tech in Nigeria.{% endblock %}
+{% block og_title %}The Code Secure Academy blog{% endblock %}
+{% block content %}
+<section class="hero">
+  <img class="hero-illustration" src="{% static 'img/network-pattern.svg' %}" alt="">
+  <div class="hero-spotlight"></div>
+  <div class="container" style="max-width:760px;">
+    <span class="eyebrow">Blog</span>
+    <h1>The Code Secure <span class="text-gradient">blog</span></h1>
+    <p class="lead">Cohort events, partnerships, product updates and guides from the team building Code Secure Academy.</p>
+    <p class="blog-links"><a href="{% url 'blog:feed' %}">RSS feed &rsaquo;</a></p>
+  </div>
+</section>
+
+{% if featured %}
+<section>
+  <div class="container">
+    <a href="{{ featured.get_absolute_url }}" class="glass-panel interactive blog-featured">
+      <div class="blog-featured-media">
+        {% if featured.display_cover_image %}<img src="{{ featured.display_cover_image }}" alt="">{% else %}<div class="blog-card-placeholder">{{ featured.get_category_display }}</div>{% endif %}
+      </div>
+      <div class="blog-featured-body">
+        <span class="blog-cat">Featured · {{ featured.get_category_display }}</span>
+        <h2>{{ featured.title }}</h2>
+        <p>{{ featured.excerpt }}</p>
+        <span class="blog-meta">{{ featured.author_name }} · {{ featured.published_at|date:"F j, Y" }} · {{ featured.read_minutes }} min read</span>
+      </div>
+    </a>
+  </div>
+</section>
+{% endif %}
+
+<section id="posts">
+  <div class="container">
+    <div class="blog-toolbar">
+      <div class="blog-tabs">
+        <a href="{% url 'blog:post_list' %}" class="{% if not topic %}active{% endif %}">All <span>{{ total }}</span></a>
+        {% for value, label, count in categories %}
+          <a href="?topic={{ value }}#posts" class="{% if topic == value %}active{% endif %}">{{ label }} <span>{{ count }}</span></a>
+        {% endfor %}
+      </div>
+      <form method="get" action="#posts" class="blog-search">
+        {% if topic %}<input type="hidden" name="topic" value="{{ topic }}">{% endif %}
+        <input type="search" name="q" value="{{ q }}" placeholder="Search posts" aria-label="Search posts">
+      </form>
+    </div>
+
+    {% if page.object_list %}
+      <div class="grid grid-3 blog-grid">
+        {% for post in page.object_list %}{% include "blog/_card.html" %}{% endfor %}
+      </div>
+      {% if page.has_other_pages %}
+        <div class="blog-pager">
+          {% if page.has_previous %}<a class="btn btn-ghost" href="?{% if topic %}topic={{ topic }}&{% endif %}{% if q %}q={{ q|urlencode }}&{% endif %}page={{ page.previous_page_number }}#posts">&lsaquo; Newer</a>{% endif %}
+          <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+          {% if page.has_next %}<a class="btn btn-ghost" href="?{% if topic %}topic={{ topic }}&{% endif %}{% if q %}q={{ q|urlencode }}&{% endif %}page={{ page.next_page_number }}#posts">Older &rsaquo;</a>{% endif %}
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="blog-empty">{% if q or topic %}No posts match that. <a href="{% url 'blog:post_list' %}">Show every post</a>.{% elif featured %}More posts are on the way.{% else %}No posts yet. Check back soon.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

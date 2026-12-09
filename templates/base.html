@@ -1,4 +1,4 @@
-{% load static nav_tags %}
+{% load static nav_tags seo_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,6 +85,8 @@ window.addEventListener("pagereveal", function (event) {
 <link rel="apple-touch-icon" href="{% static 'img/mark.jpg' %}">
 
 <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+{% organization_jsonld %}
+{% block jsonld %}{% endblock %}
 {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -112,6 +114,7 @@ window.addEventListener("pagereveal", function (event) {
       <a href="{% url 'cohorts:track_list' %}" class="{% if request.path|starts_with:'/tracks/' %}active{% endif %}" {% if request.path|starts_with:'/tracks/' %}aria-current="page"{% endif %}>Tracks</a>
       <a href="{% url 'tutorials:category_list' %}" class="{% if request.path|starts_with:'/tutorials/' %}active{% endif %}" {% if request.path|starts_with:'/tutorials/' %}aria-current="page"{% endif %}>Free Tutorials</a>
       {% comment %}Deferred per Master Spec 3.2: Courses, Marketplace. Phase 6 adds How Learning Works, Events and Media / Press once their routes exist.{% endcomment %}
+      <a href="{% url 'blog:post_list' %}" class="{% if request.path|starts_with:'/blog/' %}active{% endif %}" {% if request.path|starts_with:'/blog/' %}aria-current="page"{% endif %}>Blog</a>
       <a href="{% url 'about' %}" class="{% if request.path|starts_with:'/about/' %}active{% endif %}" {% if request.path|starts_with:'/about/' %}aria-current="page"{% endif %}>About</a>
       <a href="{% url 'contact' %}" class="{% if request.path|starts_with:'/contact/' %}active{% endif %}" {% if request.path|starts_with:'/contact/' %}aria-current="page"{% endif %}>Contact</a>
       {% if user.is_authenticated %}
@@ -149,12 +152,14 @@ window.addEventListener("pagereveal", function (event) {
 </main>
 
 <footer class="site-footer">
+  <div class="container footer-cta">
+    <h2>Your tech career starts with the next cohort.</h2>
+    <p>Practical, cohort-based learning in Frontend, Backend, Cybersecurity and Graphic Design. Pick a track and secure your seat.</p>
+    <a href="{% url 'cohorts:track_list' %}" class="btn btn-primary">View tracks and enroll</a>
+  </div>
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a href="{% url 'home' %}" class="brand" aria-label="Code Secure Academy home">
-        <img src="{% static 'img/logo.png' %}" alt="Code Secure Academy" width="830" height="262" class="brand-mark brand-mark-dark">
-        <img src="{% static 'img/logo-light.png' %}" alt="Code Secure Academy" width="830" height="262" class="brand-mark brand-mark-light">
-      </a>
+      <a href="{% url 'home' %}" class="footer-wordmark" aria-label="Code Secure Academy home">Code Secure Academy</a>
       <p class="footer-tagline">Learn. Build. Grow.</p>
       <p class="footer-desc">Structured technology and creative learning, with guidance and practical work.</p>
       <div class="footer-social">
@@ -193,6 +198,8 @@ window.addEventListener("pagereveal", function (event) {
     <div class="footer-links">
       <h4>Academy</h4>
       <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'blog:post_list' %}">Blog</a>
+      <a href="{% url 'press' %}">In the press</a>
     </div>
 
     <div class="footer-links">

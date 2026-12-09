@@ -1,6 +1,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
+from apps.blog.models import Post
 from apps.cohorts.models import Track
 from apps.marketplace.models import Listing
 
@@ -10,7 +11,7 @@ class StaticViewSitemap(Sitemap):
     changefreq = "weekly"
 
     def items(self):
-        return ["home", "about", "faq"]
+        return ["home", "about", "faq", "blog:post_list", "press"]
 
     def location(self, item):
         return reverse(item)
@@ -38,7 +39,19 @@ class ListingSitemap(Sitemap):
         return obj.get_absolute_url()
 
 
+class BlogSitemap(Sitemap):
+    priority = 0.7
+    changefreq = "monthly"
+
+    def items(self):
+        return Post.objects.filter(is_published=True)
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
 sitemaps = {
+    "blog": BlogSitemap,
     "static": StaticViewSitemap,
     "tracks": TrackSitemap,
     "marketplace": ListingSitemap,

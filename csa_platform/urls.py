@@ -20,6 +20,7 @@ urlpatterns = [
     path("", include("apps.referrals.urls")),
     path("", include("apps.instructors.urls")),
     path("insights/", include("apps.analytics.urls")),
+    path("blog/", include("apps.blog.urls")),
     path("learn/", include("apps.lessons.urls")),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
     path("", include("apps.core.urls")),

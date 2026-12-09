@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}In the press · Code Secure Academy{% endblock %}
+{% block meta_description %}Where Code Secure Academy has been featured: press releases, articles and announcements about our cohorts, tracks and marketplace.{% endblock %}
+{% block content %}
+<section class="hero">
+  <img class="hero-illustration" src="{% static 'img/network-pattern.svg' %}" alt="">
+  <div class="hero-spotlight"></div>
+  <div class="container" style="max-width:760px;">
+    <span class="eyebrow">Press</span>
+    <h1>Code Secure Academy <span class="text-gradient">in the press</span></h1>
+    <p class="lead">Where our story, tracks and cohorts have been featured.</p>
+  </div>
+</section>
+<section>
+  <div class="container" style="max-width:820px;">
+    {% for m in mentions %}
+      <a href="{{ m.url }}" target="_blank" rel="noopener" class="glass-panel interactive press-item">
+        <span class="blog-cat">{{ m.outlet }} · {{ m.get_kind_display }}</span>
+        <h3>{{ m.title }}</h3>
+        {% if m.summary %}<p>{{ m.summary }}</p>{% endif %}
+        <span class="blog-meta">{{ m.published_on|date:"F j, Y" }} · Read at {{ m.outlet }} &rsaquo;</span>
+      </a>
+    {% empty %}
+      <p class="blog-empty">Press coverage will appear here.</p>
+    {% endfor %}
+    <p class="blog-meta" style="margin-top:var(--space-3);">Media enquiries: <a href="mailto:info@codesecureacademy.com">info@codesecureacademy.com</a></p>
+  </div>
+</section>
+{% endblock %}
