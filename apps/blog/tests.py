@@ -51,3 +51,8 @@ class BlogTests(TestCase):
         self.assertContains(self.client.get("/llms.txt", secure=True), "Code Secure Academy")
         self.assertContains(self.client.get("/", secure=True), "EducationalOrganization")
         self.assertContains(self.client.get("/faq/", secure=True), "FAQPage")
+
+    def test_byline_has_both_names(self):
+        r = self.client.get("/blog/our-free-frontend-cohort/", secure=True)
+        self.assertContains(r, "Ugochukwu Victory Emmanuel")
+        self.assertContains(r, "Ibeawuchi C.N.")

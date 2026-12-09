@@ -14,7 +14,7 @@ class PostAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {"fields": ("title", "slug", "category", "excerpt", "body")}),
         ("Cover image", {"fields": ("cover_image", "cover_image_url")}),
-        ("Author", {"fields": ("author_name", "author_role")}),
+        ("Author", {"fields": ("author_name", "author_role", "co_author_name", "co_author_role")}),
         ("Publishing", {"fields": ("is_published", "is_featured", "published_at")}),
     )
 

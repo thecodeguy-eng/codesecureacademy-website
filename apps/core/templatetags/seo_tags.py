@@ -138,7 +138,7 @@ def blogposting_jsonld(context, post):
         "datePublished": post.published_at.isoformat(),
         "dateModified": post.updated_at.isoformat(),
         "mainEntityOfPage": origin + post.get_absolute_url(),
-        "author": {"@type": "Person", "name": post.author_name},
+        "author": [{"@type": "Person", "name": n} for n in (post.author_name, post.co_author_name) if n],
         "publisher": {"@id": f"{origin}/#organization"},
         "articleSection": post.get_category_display(),
     }

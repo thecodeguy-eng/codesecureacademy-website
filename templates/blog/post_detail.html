@@ -15,7 +15,7 @@
       <h1>{{ post.title }}</h1>
       <p class="lead">{{ post.excerpt }}</p>
       <p class="blog-meta">
-        <strong>{{ post.author_name }}</strong>{% if post.author_role %}, {{ post.author_role }}{% endif %}
+        <strong>{{ post.author_name }}</strong>{% if post.author_role %}, {{ post.author_role }}{% endif %}{% if post.co_author_name %} &amp; <strong>{{ post.co_author_name }}</strong>{% if post.co_author_role %}, {{ post.co_author_role }}{% endif %}{% endif %}
         · {{ post.published_at|date:"F j, Y" }} · {{ post.read_minutes }} min read
       </p>
     </div>

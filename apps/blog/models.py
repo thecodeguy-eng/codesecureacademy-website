@@ -27,6 +27,8 @@ class Post(models.Model):
     )
     author_name = models.CharField(max_length=100, default="Code Secure Academy Team")
     author_role = models.CharField(max_length=100, blank=True)
+    co_author_name = models.CharField(max_length=100, blank=True, help_text="Optional second name shown in the byline.")
+    co_author_role = models.CharField(max_length=100, blank=True)
     is_featured = models.BooleanField(default=False, help_text="Shown large at the top of the blog. Only the newest featured post is used.")
     is_published = models.BooleanField(default=False, help_text="Untick to keep a draft. Drafts are only visible to staff.")
     published_at = models.DateTimeField(default=timezone.now)
