@@ -1482,8 +1482,8 @@ body.modal-open { overflow: hidden; }
   .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
 }
-.footer-social { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
-.social-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -11px 0 -11px -11px; color: var(--text-secondary); transition: color var(--transition-fast), transform var(--transition-fast); }
+.footer-social { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.social-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -11px 0 -11px -11px; color: var(--text-secondary); transition: color var(--transition-fast), transform var(--transition-fast); }
 .social-icon:hover { color: var(--blue-400); transform: translateY(-2px); }
 .footer-copy { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: var(--space-3); }
 
