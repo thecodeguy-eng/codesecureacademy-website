@@ -1772,7 +1772,8 @@ body.modal-open { overflow: hidden; }
 .blog-post-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-4); max-width: 980px; }
 .blog-post-layout:not(:has(.blog-toc)) { grid-template-columns: minmax(0, 720px); justify-content: center; }
 @media (max-width: 820px) { .blog-post-layout { grid-template-columns: 1fr; } }
-.blog-toc { position: sticky; top: 90px; align-self: start; font-size: 0.88rem; }
+.blog-toc { position: sticky; top: 90px; align-self: start; font-size: 0.88rem; padding: var(--space-2); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--navy-900) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (max-width: 820px) { .blog-toc { position: static; } }
 .blog-toc h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
 .blog-toc ol { padding-left: 1.1rem; margin: 0 0 var(--space-2); }
 .blog-toc li { margin-bottom: 0.5rem; }

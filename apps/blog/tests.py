@@ -56,3 +56,8 @@ class BlogTests(TestCase):
         r = self.client.get("/blog/our-free-frontend-cohort/", secure=True)
         self.assertContains(r, "Ugochukwu Victory Emmanuel")
         self.assertContains(r, "Ibeawuchi C.N.")
+
+    def test_bug_hunt_post(self):
+        r = self.client.get("/blog/bug-hunt-find-the-security-bug/", secure=True)
+        self.assertContains(r, 'href="/play/bug-hunt/"')
+        self.assertContains(r, "IDOR")
