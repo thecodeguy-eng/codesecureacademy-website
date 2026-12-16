@@ -78,6 +78,7 @@ class PressMention(models.Model):
 
     class Kind(models.TextChoices):
         PRESS_RELEASE = "press_release", "Press release"
+        LISTING = "listing", "Directory listing"
         ARTICLE = "article", "Article"
         FEATURE = "feature", "Feature"
         INTERVIEW = "interview", "Interview"

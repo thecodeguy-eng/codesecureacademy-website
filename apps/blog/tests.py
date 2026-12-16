@@ -68,3 +68,8 @@ class BlogTests(TestCase):
         self.assertContains(live, "img/blog/")
         r = self.client.get("/blog/bug-hunt-find-the-security-bug/", secure=True)
         self.assertContains(r, 'property="og:image" content="https://')
+
+    def test_press_has_directory_listing(self):
+        r = self.client.get("/press/", secure=True)
+        self.assertContains(r, "Africa Is Building")
+        self.assertContains(r, "Directory listing")

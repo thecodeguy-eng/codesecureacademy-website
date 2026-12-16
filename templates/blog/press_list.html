@@ -19,7 +19,7 @@
         <span class="blog-cat">{{ m.outlet }} · {{ m.get_kind_display }}</span>
         <h3>{{ m.title }}</h3>
         {% if m.summary %}<p>{{ m.summary }}</p>{% endif %}
-        <span class="blog-meta">{{ m.published_on|date:"F j, Y" }} · Read at {{ m.outlet }} &rsaquo;</span>
+        <span class="blog-meta">{% if m.kind != "listing" %}{{ m.published_on|date:"F j, Y" }} · {% endif %}View at {{ m.outlet }} &rsaquo;</span>
       </a>
     {% empty %}
       <p class="blog-empty">Press coverage will appear here.</p>
