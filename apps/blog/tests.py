@@ -80,3 +80,9 @@ class BlogTests(TestCase):
         r = self.client.get("/press/", secure=True)
         self.assertContains(r, "Watchdog Nigeria")
         self.assertContains(r, "Opens First Cohort For Young Learners")
+
+    def test_x_space_post(self):
+        r = self.client.get("/blog/x-space-whats-next-after-learning-a-tech-skill/", secure=True)
+        self.assertContains(r, "IEEE FUTO")
+        self.assertContains(r, "Ahiakwo John")
+        self.assertContains(r, "Peter Awotundun")
