@@ -26,17 +26,20 @@ class TutorialsV2Tests(TestCase):
         self.assertContains(r, "Colour Theory")
         self.assertContains(r, "Typography")
 
-    def test_design_lesson_has_live_editor_and_sidebar(self):
+    def test_design_lesson_uses_canvas_not_code(self):
         r = self.client.get("/tutorials/graphic-design/colour-theory/contrast-and-accessibility/")
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, "data-code-editor")
-        self.assertContains(r, 'sandbox="allow-scripts allow-modals"')
+        self.assertContains(r, "data-design-canvas")
+        self.assertContains(r, "design-canvas.js")
+        self.assertNotContains(r, "data-code-editor")
+        self.assertContains(r, "design canvas below")
         self.assertContains(r, "tut-side-list")
         self.assertContains(r, "Lesson 4 of 6")
 
     def test_non_live_subject_shows_read_only_example(self):
         a = Article.objects.filter(subject__slug="python").exclude(example_code="").first()
         r = self.client.get(a.get_absolute_url())
+        self.assertNotContains(r, "data-design-canvas")
         self.assertContains(r, "data-code-view")
         self.assertNotContains(r, "data-code-editor")
 

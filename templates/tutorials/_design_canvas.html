@@ -1,0 +1,49 @@
+{% comment %}
+Graphic Design lessons: a visual, drag-and-drop canvas instead of code.
+The lesson's example markup is passed as JSON (json_script) and rendered by
+static/js/design-canvas.js inside a shadow root.
+{% endcomment %}
+{% if article.example_code %}
+<div class="dc" data-design-canvas data-lesson="{{ article.pk }}">
+  {{ article.example_code|json_script:"dc-src" }}
+  <div class="dc-bar">
+    <span class="dc-title"><span class="dc-title-dot" aria-hidden="true"></span>Design canvas</span>
+    <span class="dc-status" data-dc-status aria-live="polite"></span>
+    <span class="dc-tools">
+      <button type="button" class="dc-tool" data-dc-act="undo" title="Undo (Ctrl+Z)"><span>Undo</span></button>
+      <button type="button" class="dc-tool" data-dc-act="thirds" aria-pressed="false" title="Show rule-of-thirds guides"><span>Thirds</span></button>
+      <button type="button" class="dc-tool" data-dc-act="reset" title="Back to the original design"><span>Reset</span></button>
+      <button type="button" class="dc-tool dc-tool-primary" data-dc-act="download" title="Download as PNG"><span>Download PNG</span></button>
+    </span>
+  </div>
+  <div class="dc-body">
+    <aside class="dc-left">
+      <div class="dc-sec">
+        <h4>Add</h4>
+        <p class="dc-tiny">Drag onto the canvas, or tap to add.</p>
+        <div class="dc-add-grid">
+          <button type="button" class="dc-add" data-dc-add="heading"></button>
+          <button type="button" class="dc-add" data-dc-add="text"></button>
+          <button type="button" class="dc-add" data-dc-add="button"></button>
+          <button type="button" class="dc-add" data-dc-add="shape"></button>
+          <button type="button" class="dc-add" data-dc-add="circle"></button>
+        </div>
+      </div>
+      <div class="dc-sec">
+        <h4>Layers</h4>
+        <div class="dc-layers" data-dc-layers></div>
+      </div>
+    </aside>
+    <div class="dc-stage" data-dc-stage>
+      <div class="dc-host" data-dc-host></div>
+      <div class="dc-overlay" data-dc-overlay aria-hidden="true">
+        <div class="dc-sel" data-dc-sel hidden></div>
+        <div class="dc-guide dc-guide-x" data-dc-gx hidden></div>
+        <div class="dc-guide dc-guide-y" data-dc-gy hidden></div>
+        <div class="dc-thirds-grid"></div>
+      </div>
+    </div>
+    <aside class="dc-panel" data-dc-panel aria-label="Style panel"></aside>
+  </div>
+</div>
+{% endif %}

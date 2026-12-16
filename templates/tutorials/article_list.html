@@ -20,7 +20,7 @@
       <ul class="tut-facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>{{ articles|length }} lessons</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About {{ total_minutes }} min</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg>{% if subject.has_live_preview %}Live code editor{% else %}Worked examples{% endif %}</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg>{% if category.slug == 'graphic-design' %}Drag-and-drop design canvas{% elif subject.has_live_preview %}Live code editor{% else %}Worked examples{% endif %}</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Beginner friendly</li>
       </ul>
     </div>
@@ -46,7 +46,7 @@
               {% if article.summary %}<span>{{ article.summary }}</span>{% endif %}
             </span>
             <span class="tut-lesson-meta">
-              {% if article.example_code %}<span class="tut-tag">{% if subject.has_live_preview %}Try it{% else %}Example{% endif %}</span>{% endif %}
+              {% if article.example_code %}<span class="tut-tag">{% if category.slug == 'graphic-design' %}Design it{% elif subject.has_live_preview %}Try it{% else %}Example{% endif %}</span>{% endif %}
               <span>{{ article.minutes }} min</span>
             </span>
           </a>

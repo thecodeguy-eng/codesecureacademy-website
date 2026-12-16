@@ -35,7 +35,7 @@
           <h3>{{ subject.name }}</h3>
           <p>{{ subject.description|truncatewords:22 }}</p>
           <div class="tut-course-foot">
-            <span>{{ subject.lesson_count }} lesson{{ subject.lesson_count|pluralize }}{% if subject.has_live_preview %} · live editor{% endif %}</span>
+            <span>{{ subject.lesson_count }} lesson{{ subject.lesson_count|pluralize }}{% if category.slug == 'graphic-design' %} · design canvas{% elif subject.has_live_preview %} · live editor{% endif %}</span>
             <span class="tut-bar"><span data-tut-bar style="width:0%"></span></span>
           </div>
         </a>

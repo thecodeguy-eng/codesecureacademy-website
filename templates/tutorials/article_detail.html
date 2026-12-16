@@ -51,7 +51,7 @@
 
       <div class="lesson-body" data-tut-body>{{ article.body|safe }}</div>
 
-      {% include "tutorials/_code_editor.html" %}
+      {% if category.slug == "graphic-design" %}{% include "tutorials/_design_canvas.html" %}{% else %}{% include "tutorials/_code_editor.html" %}{% endif %}
 
       <div class="tut-finish glass-panel" data-tut-finish>
         <button type="button" class="tut-complete" data-tut-complete aria-pressed="false">
@@ -86,6 +86,7 @@
 {% endblock %}
 
 {% block extra_js %}
+  {% if category.slug == "graphic-design" %}<script src="{% static 'js/design-canvas.js' %}"></script>{% endif %}
   <script src="{% static 'js/code-editor.js' %}"></script>
   <script src="{% static 'js/tutorials.js' %}"></script>
 {% endblock %}
