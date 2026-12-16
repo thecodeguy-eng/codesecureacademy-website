@@ -1827,3 +1827,11 @@ body.modal-open { overflow: hidden; }
 .try-result { border-left: 1px solid rgba(255, 255, 255, 0.08); }
 .try-preview { flex: 1; min-height: 300px; width: 100%; border: 0; background: #fff; display: block; }
 @media (max-width: 760px) { .try-editor { grid-template-columns: 1fr; } .try-result { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); } .try-input, .try-preview { min-height: 220px; } }
+
+/* Partners strip */
+.partners-strip { padding: var(--space-4) 0; text-align: center; }
+.partners-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 var(--space-2); }
+.partners-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); }
+.partner-logo { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 14px 22px; display: flex; align-items: center; justify-content: center; min-height: 96px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+.partner-logo img { height: 68px; width: auto; max-width: 100%; display: block; }
+@media (max-width: 560px) { .partner-logo img { height: 56px; } }

@@ -2,7 +2,7 @@ import datetime
 
 from django.contrib.auth import get_user_model
 from django.core import mail, signing
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -136,3 +136,14 @@ class UnsubscribeTests(TestCase):
         response = self.client.get(reverse("unsubscribe", args=[forged]))
         self.assertEqual(response.status_code, 200)
         self.assertFalse(EmailOptOut.objects.filter(email="victim@example.com").exists())
+
+
+class PartnersStripTests(TestCase):
+    @override_settings(STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    })
+    def test_home_shows_partners(self):
+        r = self.client.get("/", secure=True)
+        self.assertContains(r, "Interswitch Developer Community")
+        self.assertContains(r, "IEEE FUTO Student Branch")
