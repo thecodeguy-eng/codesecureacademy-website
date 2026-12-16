@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ member.name }} · {{ member.role }} · Code Secure Academy{% endblock %}
+{% block meta_description %}{{ member.intro|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ member.name }}, {{ member.role }} at Code Secure Academy{% endblock %}
+{% block og_description %}{{ member.intro|truncatechars:155 }}{% endblock %}
+{% block og_image %}{% if member.photo_url %}<meta property="og:image" content="{% if not member.photo %}https://{{ request.get_host }}{% endif %}{{ member.photo_url }}">{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ member.name|escapejs }}",
+  "jobTitle": "{{ member.role|escapejs }}",
+  "worksFor": {"@type": "Organization", "name": "Code Secure Academy", "url": "https://{{ request.get_host }}/"},
+  "url": "https://{{ request.get_host }}{{ member.get_absolute_url }}"{% if member.photo_url %},
+  "image": "{% if not member.photo %}https://{{ request.get_host }}{% endif %}{{ member.photo_url }}"{% endif %}{% if member.socials %},
+  "sameAs": [{% for s in member.socials %}{% if s.key != "email" %}"{{ s.url|escapejs }}"{% if not forloop.last %},{% endif %}{% endif %}{% endfor %}]{% endif %}
+}
+</script>
+{% endblock %}
+{% block content %}
+<section class="tm-hero">
+  <div class="container">
+    <a href="{% url 'about' %}#team" class="tm-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Our team</a>
+    <div class="tm-head">
+      <div class="tm-photo">
+        {% if member.photo_url %}<img src="{{ member.photo_url }}" alt="{{ member.name }}" width="480" height="600">{% endif %}
+        {% if member.short_title %}<span class="tm-photo-tag">{{ member.short_title }}</span>{% endif %}
+      </div>
+      <div class="tm-info">
+        <span class="tm-tag">code-secure-academy / team</span>
+        <h1>{{ member.name }}</h1>
+        <p class="tm-role">{{ member.role }}</p>
+        <p class="tm-intro">{{ member.intro }}</p>
+        {% if member.focus_list %}
+        <div class="tm-focus">{% for f in member.focus_list %}<span>{{ f }}</span>{% endfor %}</div>
+        {% endif %}
+        {% if member.socials %}
+        <div class="tm-socials">
+          {% for s in member.socials %}
+          <a href="{{ s.url }}" {% if s.key != "email" %}target="_blank" rel="noopener me"{% endif %} class="tm-social" aria-label="{{ member.name }} on {{ s.label }}">{% include "partials/social_icon.html" with key=s.key %}<span>{{ s.label }}</span></a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tm-body">
+  <div class="container tm-grid">
+    <article class="tm-story blog-body">
+      {{ story_html }}
+    </article>
+    <aside class="tm-side">
+      {% if member.highlight_list %}
+      <div class="tm-card">
+        <h2 class="tm-card-title">At Code Secure Academy</h2>
+        <ol class="tm-timeline">
+          {% for when, what in member.highlight_list %}
+          <li><span class="tm-when">{{ when }}</span><span>{{ what }}</span></li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
+      {% if posts %}
+      <div class="tm-card">
+        <h2 class="tm-card-title">On the blog</h2>
+        <ul class="tm-posts">
+          {% for p in posts %}
+          <li><a href="{{ p.get_absolute_url }}"><b>{{ p.title }}</b><small>{{ p.published_at|date:"M j, Y" }}</small></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if member.link_list %}
+<section class="tm-work">
+  <div class="container">
+    <h2>Work by {{ member.name|cut:"." }}</h2>
+    <div class="tm-links">
+      {% for label, url in member.link_list %}
+      <a href="{{ url }}" target="_blank" rel="noopener" class="tm-link">
+        <span class="tm-link-bar"><i></i><i></i><i></i><span>{{ url|cut:"https://"|cut:"http://"|truncatechars:34 }}</span></span>
+        <b>{{ label }}</b>
+        <span class="tm-link-go">Visit <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if others %}
+<section class="tm-others">
+  <div class="container">
+    <h2>Meet the rest of the team</h2>
+    <div class="tm-others-grid">
+      {% for o in others %}
+      <a href="{{ o.get_absolute_url }}" class="tm-other">
+        {% if o.photo_url %}<img src="{{ o.photo_url }}" alt="" loading="lazy">{% endif %}
+        <span><b>{{ o.name }}</b><small>{{ o.role }}</small></span>
+        <span class="tm-other-go" aria-hidden="true">&rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

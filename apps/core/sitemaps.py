@@ -50,7 +50,18 @@ class BlogSitemap(Sitemap):
         return obj.updated_at
 
 
+class TeamSitemap(Sitemap):
+    priority = 0.5
+    changefreq = "monthly"
+
+    def items(self):
+        from apps.core.models import TeamMember
+
+        return TeamMember.objects.filter(is_active=True)
+
+
 sitemaps = {
+    "team": TeamSitemap,
     "blog": BlogSitemap,
     "static": StaticViewSitemap,
     "tracks": TrackSitemap,

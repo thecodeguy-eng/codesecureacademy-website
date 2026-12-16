@@ -10,6 +10,7 @@ urlpatterns = [
     path("waitlist/join/", views.join_general_waitlist, name="join_general_waitlist"),
     path("unsubscribe/<str:token>/", views.unsubscribe, name="unsubscribe"),
     path("about/", views.about, name="about"),
+    path("about/team/<slug:slug>/", views.team_member, name="team_member"),
     path("play/bug-hunt/", views.bug_hunt, name="bug_hunt"),
     path("press/", press_list, name="press"),
     path("llms.txt", views.llms_txt, name="llms_txt"),

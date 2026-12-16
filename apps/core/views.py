@@ -85,8 +85,38 @@ def search(request):
 
 
 def about(request):
+    from .models import TeamMember
+
     reviews = Review.objects.filter(status=Review.Status.APPROVED).select_related("reviewer")[:20]
-    return render(request, "core/about.html", {"reviews": reviews})
+    team = TeamMember.objects.filter(is_active=True)
+    return render(request, "core/about.html", {"reviews": reviews, "team": team})
+
+
+def team_member(request, slug):
+    from django.db.models import Q
+    from django.shortcuts import get_object_or_404
+
+    from apps.blog.models import Post
+    from apps.blog.rendering import render_body
+
+    from .models import TeamMember
+
+    member = get_object_or_404(TeamMember, slug=slug, is_active=True)
+    story_html = render_body(member.story)[0] if member.story.strip() else ""
+    posts = []
+    if member.blog_author_name:
+        n = member.blog_author_name
+        posts = list(
+            Post.objects.filter(is_published=True)
+            .filter(Q(author_name__icontains=n) | Q(co_author_name__icontains=n) | Q(body__icontains=n))
+            .order_by("-published_at")[:6]
+        )
+    others = TeamMember.objects.filter(is_active=True).exclude(pk=member.pk)
+    return render(
+        request,
+        "core/team_member.html",
+        {"member": member, "story_html": story_html, "posts": posts, "others": others},
+    )
 
 
 def bug_hunt(request):

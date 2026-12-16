@@ -166,3 +166,86 @@ class FAQ(models.Model):
 
     def __str__(self):
         return self.question
+
+
+class TeamMember(models.Model):
+    """A person on the About page, with a public profile page at
+    /about/team/<slug>/. Social links left blank are simply hidden."""
+
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=120)
+    role = models.CharField(max_length=150, help_text="e.g. Founder and Academy Director")
+    short_title = models.CharField(max_length=40, blank=True, help_text="Small tag on the profile, e.g. Founder")
+    photo = models.ImageField(upload_to="team/", blank=True, null=True, help_text="Upload a portrait (4:5 works best).")
+    photo_static = models.CharField(max_length=200, blank=True, help_text="Fallback image path under static/, e.g. img/team/founder.jpg")
+    intro = models.TextField(help_text="Two or three sentences shown on the About page card and at the top of the profile.")
+    story = models.TextField(blank=True, help_text="Longer story, mostly about their work at CSA. Supports ## headings, - lists, **bold** and [links](url).")
+    focus = models.CharField(max_length=200, blank=True, help_text="Comma-separated, e.g. Cybersecurity, Ethical hacking")
+    highlights = models.TextField(blank=True, help_text="One per line: When | What they did at CSA")
+    links = models.TextField(blank=True, help_text="Work to show, one per line: Label | https://...")
+    linkedin_url = models.URLField(blank=True)
+    x_url = models.URLField(blank=True, verbose_name="X URL")
+    github_url = models.URLField(blank=True, verbose_name="GitHub URL")
+    instagram_url = models.URLField(blank=True)
+    facebook_url = models.URLField(blank=True)
+    website_url = models.URLField(blank=True)
+    email = models.EmailField(blank=True)
+    blog_author_name = models.CharField(max_length=120, blank=True, help_text="Name used as author on blog posts, to list their posts.")
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "name"]
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+
+        return reverse("team_member", args=[self.slug])
+
+    @property
+    def photo_url(self):
+        if self.photo:
+            return self.photo.url
+        if self.photo_static:
+            from django.templatetags.static import static
+
+            return static(self.photo_static)
+        return ""
+
+    @property
+    def focus_list(self):
+        return [f.strip() for f in self.focus.split(",") if f.strip()]
+
+    @staticmethod
+    def _pairs(text):
+        out = []
+        for line in text.splitlines():
+            if "|" in line:
+                a, b = line.split("|", 1)
+                if a.strip() and b.strip():
+                    out.append((a.strip(), b.strip()))
+        return out
+
+    @property
+    def highlight_list(self):
+        return self._pairs(self.highlights)
+
+    @property
+    def link_list(self):
+        return self._pairs(self.links)
+
+    @property
+    def socials(self):
+        items = [
+            ("linkedin", "LinkedIn", self.linkedin_url),
+            ("x", "X", self.x_url),
+            ("github", "GitHub", self.github_url),
+            ("instagram", "Instagram", self.instagram_url),
+            ("facebook", "Facebook", self.facebook_url),
+            ("website", "Website", self.website_url),
+            ("email", "Email", f"mailto:{self.email}" if self.email else ""),
+        ]
+        return [{"key": k, "label": l, "url": u} for k, l, u in items if u]

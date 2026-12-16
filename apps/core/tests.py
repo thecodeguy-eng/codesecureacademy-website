@@ -166,3 +166,28 @@ class NewsTickerTests(TestCase):
         r = self.client.get("/")
         self.assertContains(r, "news-ticker")
         self.assertContains(r, f"Enrollment for the {start:%B %Y} cohort is open", count=2)
+
+
+@override_settings(
+    SECURE_SSL_REDIRECT=False,
+    STORAGES={"default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+              "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}},
+)
+class TeamProfileTests(TestCase):
+    def test_about_links_to_profiles_and_profiles_render(self):
+        from apps.core.models import TeamMember
+        TeamMember.objects.filter(slug="ibeawuchi-cn").update(github_url="https://github.com/example")
+        about = self.client.get("/about/")
+        self.assertContains(about, "/about/team/ugochukwu-victory-emmanuel/")
+        self.assertContains(about, "/about/team/ibeawuchi-cn/")
+        founder = self.client.get("/about/team/ugochukwu-victory-emmanuel/")
+        self.assertContains(founder, "Founder and Academy Director")
+        self.assertContains(founder, '"@type": "Person"')
+        cto = self.client.get("/about/team/ibeawuchi-cn/")
+        self.assertContains(cto, "https://github.com/example")
+        self.assertContains(cto, "futobme.vercel.app")
+        self.assertEqual(self.client.get("/about/team/nobody/").status_code, 404)
+
+    def test_whats_new_post_is_published(self):
+        r = self.client.get("/blog/whats-new-on-csa-december-2026/")
+        self.assertContains(r, "What's new on CSA")

@@ -64,41 +64,29 @@ Hidden until verified: press, testimonials, curriculum claims, design flyers.
   </div>
 </section>
 
-<section>
+<section id="team">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Our team</span>
       <h2>The people behind it</h2>
     </div>
-    <div class="grid grid-2" style="max-width:860px;margin:0 auto;align-items:start;">
-      <div class="panel card-media">
-        <img src="{% static 'img/team/founder.jpg' %}" alt="Ugochukwu Victory Emmanuel" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block;">
-        <div class="card-body">
-          <h3 style="margin-bottom:0.15rem;">Ugochukwu Victory Emmanuel</h3>
-          <p style="margin:0 0 0.75rem;color:var(--text-muted);">Founder and Academy Director</p>
-          <p style="font-size:0.92rem;margin:0;">Victory is the founder and Academy Director of Code Secure Academy,
-          focused on ethical hacking and cybersecurity.</p>
-          <details class="bio-expand">
-            <summary></summary>
-            <p>He studied Information Technology at the Federal University of Technology Owerri, where he built and
-            secured many real projects. When he was learning tech himself, he noticed that people who had been in
-            the field for years were still relying on gigs or struggling to find work. That led him to ask a
-            question he couldn't leave alone: what next after learning? Code Secure Academy is his answer. It's a
-            place to learn alongside others, build real projects, and leave knowing how to turn your skills into
-            income, with security built into everything you make.</p>
-          </details>
-        </div>
-      </div>
-      <div class="panel card-media">
-        <img src="{% static 'img/team/co-founder.png' %}" alt="Ibeawuchi C.N." loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block;">
-        <div class="card-body">
-          <h3 style="margin-bottom:0.15rem;">Ibeawuchi C.N.</h3>
-          <p style="margin:0 0 0.75rem;color:var(--text-muted);">Co-Founder and Chief Technology Officer</p>
-          <p style="font-size:0.92rem;">Ibeawuchi is a full stack developer, mostly in Django, and the co-founder
-          and CTO of Code Secure Academy. He believes in what CSA is building and owns the technical side of
-          making it work.</p>
-        </div>
-      </div>
+    <div class="team-grid">
+      {% for m in team %}
+      <a href="{{ m.get_absolute_url }}" class="team-card">
+        <span class="team-card-photo">
+          {% if m.photo_url %}<img src="{{ m.photo_url }}" alt="{{ m.name }}" loading="lazy">{% endif %}
+          <span class="team-card-cta">View profile <span aria-hidden="true">&rarr;</span></span>
+        </span>
+        <span class="team-card-body">
+          <b>{{ m.name }}</b>
+          <small>{{ m.role }}</small>
+          <span class="team-card-intro">{{ m.intro }}</span>
+          {% if m.socials %}
+          <span class="team-card-socials" aria-hidden="true">{% for s in m.socials %}<i>{% include "partials/social_icon.html" with key=s.key %}</i>{% endfor %}</span>
+          {% endif %}
+        </span>
+      </a>
+      {% endfor %}
     </div>
   </div>
   </div>
@@ -218,7 +206,7 @@ Hidden until verified: press, testimonials, curriculum claims, design flyers.
         "@type": "Person",
         "name": "Ibeawuchi C.N.",
         "jobTitle": "Co-Founder and Chief Technology Officer",
-        "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/team/co-founder.png' %}"
+        "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/team/co-founder.jpg' %}"
       }
     ]
   }
