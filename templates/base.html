@@ -93,11 +93,14 @@ window.addEventListener("pagereveal", function (event) {
 <div id="nav-progress"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
+{% include "partials/news_ticker.html" %}
+
 <header class="site-header">
   <div class="container header-inner">
     <a href="{% url 'home' %}" class="brand">
       <img src="{% static 'img/logo.png' %}" alt="Code Secure Academy" width="830" height="262" class="brand-mark brand-mark-dark">
       <img src="{% static 'img/logo-light.png' %}" alt="Code Secure Academy" width="830" height="262" class="brand-mark brand-mark-light">
+      {% if is_festive %}<svg class="brand-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40 C14 18 30 4 50 8 C44 14 42 24 46 34 Z" fill="#d92d3a"/><path d="M50 8 C55 10 58 16 57 22" fill="none" stroke="#d92d3a" stroke-width="5" stroke-linecap="round"/><circle cx="57" cy="25" r="6" fill="#fff"/><rect x="3" y="36" width="48" height="11" rx="5.5" fill="#fff"/></svg>{% endif %}
     </a>
 
     

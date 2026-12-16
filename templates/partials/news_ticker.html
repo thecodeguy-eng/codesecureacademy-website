@@ -1,0 +1,23 @@
+{% comment %}
+Scrolling announcement bar above the header. Cohort lines come from the
+database (next open cohort), so they stay correct when dates move.
+The set is rendered twice for a seamless loop; the copy is aria-hidden.
+{% endcomment %}
+{% if next_cohort_start or is_festive %}
+<div class="news-ticker" role="region" aria-label="Announcements">
+  <div class="news-ticker-track">
+    {% for copy in "ab" %}
+    <ul class="news-ticker-set"{% if not forloop.first %} aria-hidden="true"{% endif %}>
+      {% if next_cohort_start %}
+        <li><a href="{% url 'cohorts:track_list' %}" class="nt-cta"{% if not forloop.first %} tabindex="-1"{% endif %}>Apply today</a></li>
+        <li>Enrollment for the {{ next_cohort_start|date:"F Y" }} cohort is open</li>
+        {% if next_enrollment_deadline %}<li>Enrollment closes {{ next_enrollment_deadline|date:"F j, Y" }}</li>{% endif %}
+      {% endif %}
+      <li><a href="{% url 'bug_hunt' %}"{% if not forloop.first %} tabindex="-1"{% endif %}>New: Bug Hunt across all four tracks</a></li>
+      <li><a href="{% url 'tutorials:category_list' %}"{% if not forloop.first %} tabindex="-1"{% endif %}>Free tutorials, now with Graphic Design</a></li>
+      {% if is_festive %}<li class="nt-festive">Merry Christmas from Code Secure Academy</li>{% endif %}
+    </ul>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

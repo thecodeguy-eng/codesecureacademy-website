@@ -432,7 +432,7 @@
       '<div class="st-pane st-sec">' +
       '<label class="st-label" for="st-pw">Type a password to test</label>' +
       '<div class="st-pw-row"><input id="st-pw" class="st-pw" data-pw type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. password123">' +
-      '<button type="button" class="st-btn" data-gen>' + icon("shuffle") + "Passphrase</button></div>" +
+      '<button type="button" class="st-btn" data-gen title="Make a random, strong passphrase for me">' + icon("shuffle") + "Generate one</button></div>" +
       '<div class="st-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
       '<div class="st-sec-split"><div class="st-verdict" aria-live="polite"><span class="st-label">Time to crack</span><b data-time>…</b><span class="st-bits" data-bits></span>' +
       '<ul class="st-checks" data-checks></ul></div>' +
@@ -440,7 +440,7 @@
       '<p class="st-fine">' + icon("lock") + "Nothing you type leaves your browser. Estimate assumes an offline attack at 10 billion guesses a second.</p>" +
       "</div>"
     );
-    var input = $(el, "[data-pw]"), term = $(el, "[data-term]"), tTimer = null, typing = 0;
+    var input = $(el, "[data-pw]"), term = $(el, "[data-term]"), tTimer = null, typing = 0, byUser = false;
     var CHECKS = [["length", "12 or more characters"], ["mix", "Mix of letters, numbers, symbols (or 4+ words)"], ["notCommon", "Not a common password or word"], ["noPattern", "No sequences like 1234 or aaa"]];
     var COLORS = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#10b981"];
     function update() {
@@ -474,15 +474,19 @@
     }
     function passphrase() {
       var pick = function () { var b = new Uint32Array(1); (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(b) : (b[0] = Math.random() * 4e9); return WORDS[b[0] % WORDS.length]; };
-      return [pick(), pick(), pick(), pick(), pick()].join("-");
+      var out = [];
+      while (out.length < 5) { var w = pick(); if (out.indexOf(w) === -1) out.push(w); }
+      return out.join("-");
     }
-    input.addEventListener("input", function () { typing++; update(); });
-    $(el, "[data-gen]").addEventListener("click", function () { typeIn(passphrase()); });
+    input.addEventListener("input", function () { typing++; byUser = true; update(); });
+    $(el, "[data-gen]").addEventListener("click", function () { byUser = true; typeIn(passphrase()); });
     update();
     var demos = ["password123", "Tunde2004", "harmattan-okra-velvet-comet-pebble"], di = 0;
     return {
-      el: el, hint: "Test any password. A long passphrase beats a short, complicated one.",
-      demo: function () { typeIn(demos[di++ % demos.length]); },
+      el: el, hint: "Type any password to test it, or press Generate one for a strong passphrase.",
+      demo: function () { byUser = false; typeIn(demos[di++ % demos.length]); },
+      // Clear text the auto-tour typed, so a visitor who opens the tab starts empty.
+      fresh: function () { if (!byUser) { typing++; clearInterval(tTimer); input.value = ""; update(); } },
       stop: function () { typing++; clearInterval(tTimer); },
     };
   }
@@ -532,6 +536,7 @@
         if (url) { link.href = url; link.innerHTML = "Explore " + NAMES[id] + ' <span aria-hidden="true">&rarr;</span>'; }
       }
       if (runDemo && p.demo) p.demo();
+      else if (user && p.fresh) p.fresh();
       restartProgress();
     }
 

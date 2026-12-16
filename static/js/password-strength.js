@@ -15,7 +15,7 @@
   meter.innerHTML =
     '<div class="password-strength-track"><div class="password-strength-fill" data-fill></div></div>' +
     '<span class="password-strength-label" data-label></span>';
-  input.insertAdjacentElement("afterend", meter);
+  (input.closest(".auth2-pw") || input).insertAdjacentElement("afterend", meter);
 
   var fill = meter.querySelector("[data-fill]");
   var label = meter.querySelector("[data-label]");

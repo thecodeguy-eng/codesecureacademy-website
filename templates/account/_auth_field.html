@@ -1,0 +1,6 @@
+<div class="auth2-field{% if field.errors %} has-error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ label|default:field.label }}</label>
+  {{ field }}
+  {% if hint %}<span class="auth2-hint">{{ hint }}</span>{% endif %}
+  {% for e in field.errors %}<span class="auth2-err">{{ e }}</span>{% endfor %}
+</div>

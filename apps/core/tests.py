@@ -147,3 +147,22 @@ class PartnersStripTests(TestCase):
         r = self.client.get("/", secure=True)
         self.assertContains(r, "Interswitch Developer Community")
         self.assertNotContains(r, "IEEE FUTO")
+
+
+@override_settings(
+    SECURE_SSL_REDIRECT=False,
+    STORAGES={"default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+              "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}},
+)
+class NewsTickerTests(TestCase):
+    def test_ticker_shows_next_open_cohort_dates(self):
+        import datetime as dt
+        from django.utils import timezone
+        from apps.cohorts.models import Cohort, Track
+        track = Track.objects.first() or Track.objects.create(slug="frontend", name="Frontend Development")
+        start = timezone.localdate() + dt.timedelta(days=40)
+        Cohort.objects.create(track=track, start_date=start, end_date=start + dt.timedelta(days=55),
+                              enrollment_deadline=start - dt.timedelta(days=2), price_naira=5000, seat_count=30)
+        r = self.client.get("/")
+        self.assertContains(r, "news-ticker")
+        self.assertContains(r, f"Enrollment for the {start:%B %Y} cohort is open", count=2)

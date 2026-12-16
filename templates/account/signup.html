@@ -1,59 +1,58 @@
 {% extends "account/signup.html" %}
 {% load allauth account socialaccount i18n static %}
-{% comment %}
-Allauth's own head_title block is indented across multiple lines, which
-lands literal newlines/whitespace inside <title> — harmless in most
-browsers' tab UI (they collapse it) but not guaranteed everywhere, and
-shows up raw in view-source. Single-line override, same text.
-{% endcomment %}
-{% block head_title %}{% trans "Signup" %}{% endblock head_title %}
+{% block head_title %}Create your account{% endblock head_title %}
 {% block content %}
-    {% element h1 %}
-        {% trans "Sign Up" %}
-    {% endelement %}
+  <div class="auth2-head">
+    <span class="auth2-tag">create-account · free</span>
+    <h1>Create your account</h1>
+    <p>Free to join. Save your tutorial progress, enroll in a cohort and track everything in one dashboard.</p>
+  </div>
 
-    {% if SOCIALACCOUNT_ENABLED %}
-        {% include "socialaccount/snippets/provider_list.html" with process="login" %}
-        {% include "socialaccount/snippets/login_extra.html" %}
-        {% if not SOCIALACCOUNT_ONLY %}
-            {% element hr %}
-            {% endelement %}
-        {% endif %}
-    {% endif %}
+  {% if SOCIALACCOUNT_ENABLED %}
+    <div class="auth2-social">{% include "socialaccount/snippets/provider_list.html" with process="login" %}</div>
+    {% include "socialaccount/snippets/login_extra.html" %}
+    {% if not SOCIALACCOUNT_ONLY %}<div class="auth2-or"><span>or sign up with email</span></div>{% endif %}
+  {% endif %}
 
-    {% if not SOCIALACCOUNT_ONLY %}
-        {% setvar link %}
-            <a href="{{ login_url }}">
-            {% endsetvar %}
-            {% setvar end_link %}
-            </a>
-        {% endsetvar %}
-        {% element p %}
-            {% blocktranslate %}Already have an account? Then please {{ link }}sign in{{ end_link }}.{% endblocktranslate %}
-        {% endelement %}
-        {% url 'account_signup' as action_url %}
-        {% element form form=form method="post" action=action_url tags="entrance,signup" %}
-            {% slot body %}
-                {% csrf_token %}
-                {% element fields form=form unlabeled=True %}
-                {% endelement %}
-                {{ redirect_field }}
-            {% endslot %}
-            {% slot actions %}
-                {% element button tags="prominent,signup" type="submit" %}
-                    {% trans "Sign Up" %}
-                {% endelement %}
-            {% endslot %}
-        {% endelement %}
-    {% endif %}
+  {% if not SOCIALACCOUNT_ONLY %}
+    {% url 'account_signup' as action_url %}
+    <form class="auth2-form" method="post" action="{{ action_url }}" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
 
-    {% if PASSKEY_SIGNUP_ENABLED %}
-        {% element hr %}
-        {% endelement %}
-        {% element button href=signup_by_passkey_url tags="prominent,signup,outline,primary" %}
-            {% trans "Sign up using a passkey" %}
-        {% endelement %}
-    {% endif %}
+      <div class="auth2-row">
+        {% include "account/_auth_field.html" with field=form.first_name label="First name" %}
+        {% include "account/_auth_field.html" with field=form.last_name label="Last name" %}
+      </div>
+      {% include "account/_auth_field.html" with field=form.email label="Email address" %}
+      {% include "account/_auth_field.html" with field=form.phone_number label="Phone number" hint="So we can reach you if there's ever an issue with your enrollment or payment." %}
+      {% include "account/_auth_field.html" with field=form.track_of_interest label="Which track interests you?" %}
+
+      <div class="auth2-field{% if form.password1.errors %} has-error{% endif %}">
+        <label for="{{ form.password1.id_for_label }}">Password</label>
+        <span class="auth2-pw">{{ form.password1 }}<button type="button" class="auth2-eye" data-pw-toggle aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+        {% if form.password1.help_text %}<div class="auth2-hint" id="id_password1_helptext">{{ form.password1.help_text|safe }}</div>{% endif %}
+        {% for e in form.password1.errors %}<span class="auth2-err">{{ e }}</span>{% endfor %}
+      </div>
+      <div class="auth2-field{% if form.password2.errors %} has-error{% endif %}">
+        <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+        <span class="auth2-pw">{{ form.password2 }}<button type="button" class="auth2-eye" data-pw-toggle aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+        {% for e in form.password2.errors %}<span class="auth2-err">{{ e }}</span>{% endfor %}
+      </div>
+
+      <label class="auth2-check{% if form.agree_to_terms.errors %} has-error{% endif %}">{{ form.agree_to_terms }}<span>{{ form.agree_to_terms.label }}</span></label>
+      {% for e in form.agree_to_terms.errors %}<span class="auth2-err">{{ e }}</span>{% endfor %}
+
+      {{ redirect_field }}
+      <button type="submit" class="btn btn-primary auth2-submit">Create account</button>
+    </form>
+    <p class="auth2-switch">Already have an account? <a href="{{ login_url }}">Sign in</a></p>
+  {% endif %}
+
+  {% if PASSKEY_SIGNUP_ENABLED %}
+    <div class="auth2-or"><span>or</span></div>
+    {% element button href=signup_by_passkey_url tags="prominent,signup,outline,primary" %}{% trans "Sign up using a passkey" %}{% endelement %}
+  {% endif %}
 {% endblock content %}
 {% block extra_body %}
 {{ block.super }}
