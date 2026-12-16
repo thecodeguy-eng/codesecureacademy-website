@@ -348,7 +348,7 @@
   }
   function stat(v, l) { return '<div class="bh-stat"><b>' + v + "</b><span>" + l + "</span></div>"; }
   function modeBtn(k) {
-    return '<button type="button" class="bh-mode" role="radio" data-mode="' + k + '"><b>' + MODES[k].label + "</b><span>" + MODES[k].desc + "</span></button>";
+    return '<button type="button" class="bh-mode" role="radio" data-mode="' + k + '"><span class="bh-radio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="bh-mode-text"><b>' + MODES[k].label + "</b><span>" + MODES[k].desc + "</span></span></button>";
   }
   function tickCountdown() {
     var el = $("#bh-countdown"); if (!el) return;

@@ -1,35 +1,61 @@
 {% extends "base.html" %}
 {% load static %}
 {% load tutorial_extras %}
-{% block title %}{{ subject.name }} Tutorial · Code Secure Academy{% endblock %}
+{% block title %}{{ subject.name }} Tutorial · Free · Code Secure Academy{% endblock %}
+{% block meta_description %}{{ subject.description|default:subject.name|truncatewords:25 }} {{ articles|length }} free lessons with examples.{% endblock %}
+{% block extra_js %}<script src="{% static 'js/tutorials.js' %}"></script>{% endblock %}
 {% block content %}
 
-<section class="hero">
+<section class="tut-hero tut-hero-sm" data-tut-page="subject">
   <div class="hero-spotlight"></div>
-  <div class="container" style="max-width:720px;">
-    <span class="eyebrow">Free tutorial</span>
-    <h1>{{ subject.name }}</h1>
-    <p class="lead">{{ subject.description }}</p>
+  <div class="container tut-syllabus-head" data-tut-lessons="{{ lesson_id_list }}">
+    <div>
+      <nav class="tut-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'tutorials:category_list' %}">Free Tutorials</a><span aria-hidden="true">/</span>
+        <a href="{{ category.get_absolute_url }}">{{ category.name }}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{{ subject.name }}</span>
+      </nav>
+      <div class="tut-title-row">{% lang_badge subject "lg" %}<h1>{{ subject.name }}</h1></div>
+      <p class="lead">{{ subject.description }}</p>
+      <ul class="tut-facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>{{ articles|length }} lessons</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About {{ total_minutes }} min</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg>{% if subject.has_live_preview %}Live code editor{% else %}Worked examples{% endif %}</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Beginner friendly</li>
+      </ul>
+    </div>
+    <aside class="tut-progress-card glass-panel">
+      <span class="tut-ring tut-ring-lg" data-tut-ring style="--p:0"><span data-tut-ring-label>0%</span></span>
+      <b data-tut-progress-text>Start your first lesson</b>
+      <span class="tut-progress-sub" data-tut-progress-sub>{{ articles|length }} lessons · progress saves automatically</span>
+      {% if articles %}<a class="btn btn-primary" href="{{ articles.0.get_absolute_url }}" data-tut-resume data-first="{{ articles.0.get_absolute_url }}">Start course</a>{% endif %}
+      <button type="button" class="tut-reset" data-tut-reset hidden>Reset progress</button>
+    </aside>
   </div>
 </section>
 
-<section>
-  <div class="container" style="max-width:720px;">
-    <p style="margin-bottom:1rem;"><a href="{% url 'tutorials:subject_list' category_slug=category.slug %}">← {{ category.name }}</a></p>
-
+<section class="tut-section">
+  <div class="container" style="max-width:860px;">
+    <ol class="tut-timeline">
+      {% for article in articles %}
+        <li data-lesson-id="{{ article.pk }}">
+          <a href="{{ article.get_absolute_url }}" data-lesson-url>
+            <span class="tut-node" aria-hidden="true"><span class="tut-node-n">{{ forloop.counter }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="tut-lesson">
+              <b>{{ article.title }}</b>
+              {% if article.summary %}<span>{{ article.summary }}</span>{% endif %}
+            </span>
+            <span class="tut-lesson-meta">
+              {% if article.example_code %}<span class="tut-tag">{% if subject.has_live_preview %}Try it{% else %}Example{% endif %}</span>{% endif %}
+              <span>{{ article.minutes }} min</span>
+            </span>
+          </a>
+        </li>
+      {% empty %}
+        <li class="tut-empty">No lessons yet for {{ subject.name }}.</li>
+      {% endfor %}
+    </ol>
     {% tutorial_cta_banner category %}
-
-    {% for article in articles %}
-      <a href="{{ article.get_absolute_url }}" class="glass-panel interactive card" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
-        <div>
-          <h3 style="margin-bottom:0.25rem;">{{ forloop.counter }}. {{ article.title }}</h3>
-          <p style="margin:0;">{{ article.summary }}</p>
-        </div>
-        <span class="badge">Free</span>
-      </a>
-    {% empty %}
-      <p>No articles yet for {{ subject.name }}.</p>
-    {% endfor %}
   </div>
 </section>
 

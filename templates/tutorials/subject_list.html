@@ -3,38 +3,47 @@
 {% load tutorial_extras %}
 {% block title %}{{ category.name }} Tutorials · Code Secure Academy{% endblock %}
 {% block meta_description %}{{ category.description|default:category.name|truncatewords:25 }}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/tutorials.js' %}"></script>{% endblock %}
 {% block content %}
 
-<section class="hero">
+<section class="tut-hero tut-hero-sm" data-tut-page="category">
   <div class="hero-spotlight"></div>
-  <div class="container" style="max-width:720px;">
-    {% include "partials/category_icon.html" %}
-    <span class="eyebrow">Free tutorials</span>
+  <div class="container tut-hero-inner">
+    <nav class="tut-crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'tutorials:category_list' %}">Free Tutorials</a><span aria-hidden="true">/</span><span aria-current="page">{{ category.name }}</span>
+    </nav>
+    <div class="tut-hero-icon">{% include "partials/category_icon.html" %}</div>
     <h1>{{ category.name }}</h1>
     <p class="lead">{{ category.description }}</p>
+    <ul class="tut-stats" aria-label="At a glance">
+      <li><b>{{ subjects|length }}</b><span>course{{ subjects|length|pluralize }}</span></li>
+      <li><b>{{ lesson_total }}</b><span>lessons</span></li>
+      <li><b data-tut-cat-done>0</b><span>completed</span></li>
+    </ul>
   </div>
 </section>
 
-<section>
-  <div class="container" style="max-width:960px;">
-    <p style="margin-bottom:1rem;"><a href="{% url 'tutorials:category_list' %}">← All categories</a></p>
-
-    {% tutorial_cta_banner category %}
-
-    <div class="grid grid-center grid-3">
+<section class="tut-section">
+  <div class="container" style="max-width:1080px;">
+    <div class="tut-courses">
       {% for subject in subjects %}
-        <a href="{{ subject.get_absolute_url }}" class="glass-panel interactive card-media">
-          {% include "partials/term_chrome.html" with label=subject.slug|add:"/" %}
-          <div class="card-body">
-            {% include "partials/subject_icon.html" %}
-            <h3>{{ subject.name }}</h3>
-            <p>{{ subject.description|truncatewords:20 }}</p>
+        <a href="{{ subject.get_absolute_url }}" class="tut-course glass-panel" data-tut-lessons="{{ subject.lesson_id_list }}">
+          <div class="tut-course-top">
+            {% lang_badge subject "lg" %}
+            <span class="tut-course-state" data-tut-state>Not started</span>
+          </div>
+          <h3>{{ subject.name }}</h3>
+          <p>{{ subject.description|truncatewords:22 }}</p>
+          <div class="tut-course-foot">
+            <span>{{ subject.lesson_count }} lesson{{ subject.lesson_count|pluralize }}{% if subject.has_live_preview %} · live editor{% endif %}</span>
+            <span class="tut-bar"><span data-tut-bar style="width:0%"></span></span>
           </div>
         </a>
       {% empty %}
         <p>No subjects published yet under {{ category.name }}, check back soon.</p>
       {% endfor %}
     </div>
+    {% tutorial_cta_banner category %}
   </div>
 </section>
 

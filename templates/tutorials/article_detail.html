@@ -7,32 +7,79 @@
 {% block og_description %}{{ article.summary|default:article.title }}{% endblock %}
 {% block content %}
 
-<section>
-  <div class="container" style="max-width:760px;">
-    <p style="margin-bottom:0.5rem;"><a href="{% url 'tutorials:article_list' category_slug=category.slug subject_slug=subject.slug %}">← {{ subject.name }} tutorial</a></p>
+<div class="tut-readbar" aria-hidden="true"><span data-tut-readbar></span></div>
 
-    <div class="glass-panel card">
-      <span class="eyebrow">{{ subject.name }}</span>
-      <h1>{{ article.title }}</h1>
-      <div class="lesson-body">{{ article.body|safe }}</div>
+<section class="tut-lesson-page" data-tut-page="lesson" data-lesson-id="{{ article.pk }}" data-lesson-title="{{ article.title }}" data-subject="{{ subject.name }}" data-lang="{{ subject.editor_language }}">
+  <div class="container tut-layout">
+
+    <aside class="tut-side" aria-label="{{ subject.name }} lessons">
+      <details class="tut-side-box glass-panel" data-tut-side open>
+        <summary>
+          {% lang_badge subject "sm" %}
+          <span class="tut-side-title"><b>{{ subject.name }}</b><span data-tut-side-count>Lesson {{ lesson_number }} of {{ lesson_total }}</span></span>
+          <svg class="tut-side-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="tut-side-progress" data-tut-lessons="{{ lesson_id_list }}">
+          <span class="tut-bar"><span data-tut-bar style="width:0%"></span></span>
+          <span data-tut-side-pct>0% complete</span>
+        </div>
+        <ol class="tut-side-list">
+          {% for l in lessons %}
+            <li data-lesson-id="{{ l.pk }}" {% if l.pk == article.pk %}class="is-current"{% endif %}>
+              <a href="{{ l.get_absolute_url }}" {% if l.pk == article.pk %}aria-current="page"{% endif %}>
+                <span class="tut-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span>{{ l.title }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ol>
+      </details>
+    </aside>
+
+    <article class="tut-main">
+      <nav class="tut-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'tutorials:category_list' %}">Free Tutorials</a><span aria-hidden="true">/</span>
+        <a href="{{ category.get_absolute_url }}">{{ category.name }}</a><span aria-hidden="true">/</span>
+        <a href="{{ subject.get_absolute_url }}">{{ subject.name }}</a>
+      </nav>
+
+      <header class="tut-lesson-head">
+        <span class="tut-lesson-kicker">Lesson {{ lesson_number }} of {{ lesson_total }} · {{ read_minutes }} min</span>
+        <h1>{{ article.title }}</h1>
+        {% if article.summary %}<p class="lead">{{ article.summary }}</p>{% endif %}
+      </header>
+
+      <div class="lesson-body" data-tut-body>{{ article.body|safe }}</div>
 
       {% include "tutorials/_code_editor.html" %}
-    </div>
 
-    <div class="lesson-nav">
-      {% if prev_article %}
-        <a href="{{ prev_article.get_absolute_url }}">← {{ prev_article.title }}</a>
-      {% else %}
-        <span></span>
-      {% endif %}
-      {% if next_article %}
-        <a href="{{ next_article.get_absolute_url }}">{{ next_article.title }} →</a>
-      {% endif %}
-    </div>
+      <div class="tut-finish glass-panel" data-tut-finish>
+        <button type="button" class="tut-complete" data-tut-complete aria-pressed="false">
+          <span class="tut-complete-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span data-tut-complete-label>Mark lesson as complete</span>
+        </button>
+        {% if next_article %}
+          <a class="tut-next" href="{{ next_article.get_absolute_url }}" data-tut-next>
+            <span><span class="tut-next-eyebrow">Up next · Lesson {{ lesson_number|add:1 }}</span><b>{{ next_article.title }}</b></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        {% else %}
+          <a class="tut-next" href="{{ subject.get_absolute_url }}">
+            <span><span class="tut-next-eyebrow">Last lesson</span><b>Back to the {{ subject.name }} course</b></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        {% endif %}
+      </div>
 
-    {% tutorial_cta_banner category %}
+      <div class="lesson-nav">
+        {% if prev_article %}<a href="{{ prev_article.get_absolute_url }}" data-tut-prev>← {{ prev_article.title }}</a>{% else %}<span></span>{% endif %}
+        <span class="tut-keys"><kbd>←</kbd><kbd>→</kbd> to move between lessons</span>
+      </div>
 
-    <p class="bug-hunt-nudge">Want more practice reading code? Try <a href="{% url 'bug_hunt' %}">Bug Hunt: find the bug, understand the code</a>.</p>
+      {% tutorial_cta_banner category %}
+
+      <p class="bug-hunt-nudge">Want more practice reading code? Try <a href="{% url 'bug_hunt' %}">Bug Hunt: find the bug, understand the code</a>.</p>
+    </article>
   </div>
 </section>
 
@@ -40,4 +87,5 @@
 
 {% block extra_js %}
   <script src="{% static 'js/code-editor.js' %}"></script>
+  <script src="{% static 'js/tutorials.js' %}"></script>
 {% endblock %}

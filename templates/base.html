@@ -113,6 +113,7 @@ window.addEventListener("pagereveal", function (event) {
       <a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a>
       <a href="{% url 'cohorts:track_list' %}" class="{% if request.path|starts_with:'/tracks/' %}active{% endif %}" {% if request.path|starts_with:'/tracks/' %}aria-current="page"{% endif %}>Tracks</a>
       <a href="{% url 'tutorials:category_list' %}" class="{% if request.path|starts_with:'/tutorials/' %}active{% endif %}" {% if request.path|starts_with:'/tutorials/' %}aria-current="page"{% endif %}>Free Tutorials</a>
+      <a href="{% url 'bug_hunt' %}" class="{% if request.path|starts_with:'/play/' %}active{% endif %}" {% if request.path|starts_with:'/play/' %}aria-current="page"{% endif %}>Bug Hunt<span class="nav-new">New</span></a>
       {% comment %}Deferred per Master Spec 3.2: Courses, Marketplace. Phase 6 adds How Learning Works, Events and Media / Press once their routes exist.{% endcomment %}
       <a href="{% url 'blog:post_list' %}" class="{% if request.path|starts_with:'/blog/' %}active{% endif %}" {% if request.path|starts_with:'/blog/' %}aria-current="page"{% endif %}>Blog</a>
       <a href="{% url 'about' %}" class="{% if request.path|starts_with:'/about/' %}active{% endif %}" {% if request.path|starts_with:'/about/' %}aria-current="page"{% endif %}>About</a>
