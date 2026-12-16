@@ -1,24 +1,24 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Bug Hunt · Find the bug. Understand the code. · Code Secure Academy{% endblock %}
-{% block meta_description %}Inspect small code examples, identify the security mistake in each and understand how to fix it. A free interactive exercise from Code Secure Academy.{% endblock %}
+{% block meta_description %}A free game with thousands of rounds across Frontend, Backend, Cybersecurity and Graphic Design. Spot the bug, learn the fix, beat your best score and keep your daily streak.{% endblock %}
 {% block og_title %}Bug Hunt · Code Secure Academy{% endblock %}
-{% block og_description %}Inspect a small code example, find the security mistake and understand the fix.{% endblock %}
-{% block extra_js %}<script src="{% static 'js/bug-hunt.js' %}" defer></script>{% endblock %}
+{% block og_description %}Thousands of rounds across four tracks. Spot the bug, learn the fix, and come back for the daily challenge.{% endblock %}
+{% block extra_js %}<script src="{% static 'js/bug-hunt-data.js' %}" defer></script><script src="{% static 'js/bug-hunt.js' %}" defer></script>{% endblock %}
 {% block content %}
 
 <section class="hero" style="padding-bottom:0;">
   <div class="hero-spotlight"></div>
-  <div class="container" style="max-width:700px;">
-    <span class="eyebrow">Interactive exercise</span>
-    <h1>Find the bug. <span class="text-gradient">Understand the code.</span></h1>
-    <p class="lead">Inspect a small code example, pick the line you think has the security mistake, then read why it matters and how to fix it.</p>
+  <div class="container" style="max-width:860px;">
+    <span class="eyebrow">Free game · 4 tracks</span>
+    <h1>Find the bug. <span class="text-gradient">Level up your eye.</span></h1>
+    <p class="lead">Spot the mistake in real-looking code, configs and designs before the clock runs out. Every round explains the fix, and a new daily challenge drops every day.</p>
   </div>
 </section>
 
 <section>
-  <div class="container" style="max-width:700px;">
-    <div class="bug-hunt-stage glass-panel" id="bug-hunt-stage" data-tracks-url="{% url 'cohorts:track_list' %}"></div>
+  <div class="container" style="max-width:860px;">
+    <div class="bh-stage glass-panel" id="bug-hunt-stage" data-tracks-url="{% url 'cohorts:track_list' %}"><noscript>Bug Hunt needs JavaScript to run.</noscript></div>
   </div>
 </section>
 

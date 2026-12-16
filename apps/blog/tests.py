@@ -60,7 +60,7 @@ class BlogTests(TestCase):
     def test_bug_hunt_post(self):
         r = self.client.get("/blog/bug-hunt-find-the-security-bug/", secure=True)
         self.assertContains(r, 'href="/play/bug-hunt/"')
-        self.assertContains(r, "IDOR")
+        self.assertContains(r, "Graphic Design")
 
     def test_covers(self):
         live = self.client.get("/blog/", secure=True)
