@@ -3,6 +3,15 @@
 {% load tutorial_extras %}
 {% block title %}Free Tutorials · Learn by trying · Code Secure Academy{% endblock %}
 {% block meta_description %}Free tutorials that explain concepts through examples and practice. Edit code in your browser and see the result. No sign-up needed.{% endblock %}
+{% block extra_js %}<script>
+(function () {
+  var input = document.getElementById("try-input"), frame = document.getElementById("try-preview"), t;
+  if (!input || !frame) return;
+  function render() { frame.srcdoc = '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui,sans-serif;padding:16px;margin:0;background:#fff">' + input.value; }
+  input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(render, 150); });
+  render();
+})();
+</script>{% endblock %}
 {% block content %}
 
 <section class="hero">
@@ -15,10 +24,23 @@
 </section>
 
 <section style="padding-top:0;padding-bottom:0;">
-  <div class="container">
-    <div class="photo-banner">
-      <img src="{% static 'img/photos/tutorials-banner.jpg' %}" alt="" loading="lazy">
+  <div class="container" style="max-width:960px;">
+    <div class="try-editor" id="try-editor">
+      <div class="try-pane try-code">
+        <div class="try-bar"><span class="try-dots"><i></i><i></i><i></i></span><span class="try-file">index.html</span><span class="try-hint">Edit me</span></div>
+        <textarea id="try-input" class="try-input" spellcheck="false" autocomplete="off" aria-label="Edit this HTML and see the result update">&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;Edit this text to see it change.&lt;/p&gt;
+&lt;style&gt;
+  h1 { color: #2f7dff; }
+  p  { color: #555; }
+&lt;/style&gt;</textarea>
+      </div>
+      <div class="try-pane try-result">
+        <div class="try-bar"><span class="try-file">Live result</span><span class="try-hint">Updates as you type</span></div>
+        <iframe id="try-preview" class="try-preview" title="Live preview of the code you edit" sandbox="" loading="lazy"></iframe>
+      </div>
     </div>
+    <p class="photo-banner-caption">This is how our tutorials work: edit real code and see the result instantly. Free, no sign-up needed.</p>
   </div>
 </section>
 
