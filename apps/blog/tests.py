@@ -75,3 +75,8 @@ class BlogTests(TestCase):
         self.assertContains(r, "Directory listing")
         self.assertContains(r, "press-thumb")
         self.assertContains(r, "press-africa-is-building.png")
+
+    def test_press_has_watchdog(self):
+        r = self.client.get("/press/", secure=True)
+        self.assertContains(r, "Watchdog Nigeria")
+        self.assertContains(r, "Opens First Cohort For Young Learners")
