@@ -142,6 +142,7 @@ def blogposting_jsonld(context, post):
         "publisher": {"@id": f"{origin}/#organization"},
         "articleSection": post.get_category_display(),
     }
-    if post.display_cover_image:
-        data["image"] = post.display_cover_image
+    image = post.display_cover_image
+    if image:
+        data["image"] = image if image.startswith("http") else origin + image
     return _render(data)

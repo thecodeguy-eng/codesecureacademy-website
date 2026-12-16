@@ -48,7 +48,11 @@ class Post(models.Model):
     def display_cover_image(self):
         if self.cover_image:
             return self.cover_image.url
-        return self.cover_image_url
+        if self.cover_image_url:
+            return self.cover_image_url
+        from django.templatetags.static import static
+
+        return static(f"img/blog/cover-{self.category}.png")
 
     @property
     def rendered(self):

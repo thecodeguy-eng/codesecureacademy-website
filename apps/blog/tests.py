@@ -61,3 +61,10 @@ class BlogTests(TestCase):
         r = self.client.get("/blog/bug-hunt-find-the-security-bug/", secure=True)
         self.assertContains(r, 'href="/play/bug-hunt/"')
         self.assertContains(r, "IDOR")
+
+    def test_covers(self):
+        live = self.client.get("/blog/", secure=True)
+        self.assertNotContains(live, "blog-card-placeholder")
+        self.assertContains(live, "img/blog/")
+        r = self.client.get("/blog/bug-hunt-find-the-security-bug/", secure=True)
+        self.assertContains(r, 'property="og:image" content="https://')
