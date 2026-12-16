@@ -146,4 +146,4 @@ class PartnersStripTests(TestCase):
     def test_home_shows_partners(self):
         r = self.client.get("/", secure=True)
         self.assertContains(r, "Interswitch Developer Community")
-        self.assertContains(r, "IEEE FUTO Student Branch")
+        self.assertNotContains(r, "IEEE FUTO")
