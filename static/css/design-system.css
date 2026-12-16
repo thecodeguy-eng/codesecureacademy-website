@@ -1806,7 +1806,10 @@ body.modal-open { overflow: hidden; }
 .legal-doc th, .legal-doc td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--glass-border); color: var(--text-secondary); vertical-align: top; }
 .legal-doc th { color: var(--text-primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
 
-.press-item { display: block; padding: var(--space-3); margin-bottom: var(--space-2); color: inherit; }
+.press-item { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2); margin-bottom: var(--space-2); color: inherit; }
+.press-thumb { border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 16 / 10; background: #0b1020; }
+.press-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 640px) { .press-item { grid-template-columns: 1fr; } }
 .press-item h3 { font-size: 1.2rem; }
 
 /* ---------- Tutorials hero: try-it editor ---------- */

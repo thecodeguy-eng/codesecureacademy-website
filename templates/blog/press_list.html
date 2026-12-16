@@ -16,10 +16,13 @@
   <div class="container" style="max-width:820px;">
     {% for m in mentions %}
       <a href="{{ m.url }}" target="_blank" rel="noopener" class="glass-panel interactive press-item">
+        <div class="press-thumb"><img src="{{ m.display_image }}" alt="" loading="lazy"></div>
+        <div class="press-text">
         <span class="blog-cat">{{ m.outlet }} · {{ m.get_kind_display }}</span>
         <h3>{{ m.title }}</h3>
         {% if m.summary %}<p>{{ m.summary }}</p>{% endif %}
         <span class="blog-meta">{% if m.kind != "listing" %}{{ m.published_on|date:"F j, Y" }} · {% endif %}View at {{ m.outlet }} &rsaquo;</span>
+        </div>
       </a>
     {% empty %}
       <p class="blog-empty">Press coverage will appear here.</p>

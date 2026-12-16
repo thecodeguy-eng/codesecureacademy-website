@@ -89,6 +89,8 @@ class PressMention(models.Model):
     url = models.URLField()
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.ARTICLE)
     summary = models.CharField(max_length=300, blank=True, help_text="One or two positive, accurate sentences.")
+    image = models.ImageField(upload_to="press/", blank=True, null=True, help_text="Optional thumbnail, uploaded via Cloudinary.")
+    image_url = models.URLField(blank=True, help_text="Optional hotlinked thumbnail, used if no upload is set.")
     published_on = models.DateField()
     is_published = models.BooleanField(default=True)
 
@@ -98,3 +100,13 @@ class PressMention(models.Model):
 
     def __str__(self):
         return f"{self.outlet}: {self.title}"
+
+    @property
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        if self.image_url:
+            return self.image_url
+        from django.templatetags.static import static
+
+        return static(f"img/blog/press-kind-{self.kind}.png")

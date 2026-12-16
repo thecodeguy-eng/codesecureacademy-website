@@ -73,3 +73,5 @@ class BlogTests(TestCase):
         r = self.client.get("/press/", secure=True)
         self.assertContains(r, "Africa Is Building")
         self.assertContains(r, "Directory listing")
+        self.assertContains(r, "press-thumb")
+        self.assertContains(r, "press-africa-is-building.png")

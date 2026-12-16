@@ -32,3 +32,4 @@ class PressMentionAdmin(admin.ModelAdmin):
     list_display = ("outlet", "title", "kind", "published_on", "is_published")
     list_filter = ("kind", "is_published")
     search_fields = ("outlet", "title", "summary")
+    fields = ("outlet", "title", "url", "kind", "summary", "image", "image_url", "published_on", "is_published")
