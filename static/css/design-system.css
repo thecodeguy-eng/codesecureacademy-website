@@ -124,7 +124,7 @@
   --font-display: "Satoshi", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --header-bg: rgba(8, 11, 23, 0.66);
+  --header-bg: rgba(8, 11, 23, 0.94);
   --mobile-nav-bg: rgba(8, 11, 23, 0.97);
   --lite-panel-bg: rgba(16, 22, 43, 0.94);
 
@@ -173,7 +173,7 @@
      its own darker value here. */
   --lime-focus: #6b8528;
 
-  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-bg: rgba(255, 255, 255, 0.95);
   --mobile-nav-bg: rgba(255, 255, 255, 0.97);
   --lite-panel-bg: rgba(255, 255, 255, 0.92);
 
@@ -2951,3 +2951,7 @@ html.ide-lock, html.ide-lock body { overflow: hidden; }
   .tm-photo { max-width: 380px; }
   .tm-side { position: static; }
 }
+
+/* About: academy examples — even 2x2 grid */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; }
+@media (max-width: 720px) { .projects-grid { grid-template-columns: 1fr; } }
