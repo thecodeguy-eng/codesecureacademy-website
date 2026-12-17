@@ -2955,3 +2955,15 @@ html.ide-lock, html.ide-lock body { overflow: hidden; }
 /* About: academy examples — even 2x2 grid */
 .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; }
 @media (max-width: 720px) { .projects-grid { grid-template-columns: 1fr; } }
+
+/* Partners strip: each logo with its role */
+.partner-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.partner-item .partner-logo { height: 110px; }
+.partner-item .partner-logo img { height: 72px; max-width: 300px; object-fit: contain; }
+.partner-role { font: 700 0.72rem/1 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding: 0.4rem 0.7rem; border-radius: 999px; border: 1px solid var(--glass-border); }
+.partner-role--event { color: #0d1224; background: #c7f36b; border-color: #c7f36b; }
+@media (max-width: 560px) { .partner-item .partner-logo { height: 92px; } .partner-item .partner-logo img { height: 56px; max-width: 250px; } }
+.partner-item .partner-logo { height: 124px; }
+.partner-item .partner-logo--round img { height: 100px; }
+.partner-item .partner-logo--wide img { height: 54px; max-width: 420px; }
+@media (max-width: 560px) { .partner-item .partner-logo { height: 100px; } .partner-item .partner-logo--round img { height: 78px; } .partner-item .partner-logo--wide img { height: 40px; max-width: 290px; } }

@@ -146,7 +146,9 @@ class PartnersStripTests(TestCase):
     def test_home_shows_partners(self):
         r = self.client.get("/", secure=True)
         self.assertContains(r, "Interswitch Developer Community")
-        self.assertNotContains(r, "IEEE FUTO")
+        self.assertContains(r, "IEEE Student Branch, Federal University of Technology Owerri")
+        self.assertContains(r, "Students' Union Government")
+        self.assertContains(r, "Event partner")
 
 
 @override_settings(

@@ -42,7 +42,18 @@ templates/partials so they can be restored.
   <div class="container">
     <p class="partners-title" id="partners-title">Proud to partner with</p>
     <div class="partners-row">
-      <div class="partner-logo"><img src="{% static 'img/blog/partner-interswitch-futo-logo.png' %}" alt="Interswitch Developer Community, Federal University of Technology Owerri" loading="lazy" width="342" height="113"></div>
+      <figure class="partner-item">
+        <div class="partner-logo"><img src="{% static 'img/blog/partner-interswitch-futo-logo.png' %}" alt="Interswitch Developer Community, Federal University of Technology Owerri" loading="lazy" width="342" height="113"></div>
+        <figcaption class="partner-role">Partner</figcaption>
+      </figure>
+      <figure class="partner-item">
+        <div class="partner-logo partner-logo--round"><img src="{% static 'img/partners/futo-sug.jpg' %}" alt="Students' Union Government, Federal University of Technology Owerri" loading="lazy" width="400" height="400"></div>
+        <figcaption class="partner-role">Partner</figcaption>
+      </figure>
+      <figure class="partner-item">
+        <div class="partner-logo partner-logo--wide"><img src="{% static 'img/partners/ieee-futo.jpg' %}" alt="IEEE Student Branch, Federal University of Technology Owerri" loading="lazy" width="861" height="110"></div>
+        <figcaption class="partner-role partner-role--event">Event partner</figcaption>
+      </figure>
     </div>
   </div>
 </section>
