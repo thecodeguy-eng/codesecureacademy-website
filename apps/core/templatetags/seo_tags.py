@@ -51,9 +51,9 @@ def organization_jsonld(context):
             "logo": origin + static("img/logo.png"),
             "description": (
                 "Practical, cohort-based tech training in Frontend Development, "
-                "Backend Development, Cybersecurity and Graphic Design, built for Nigeria."
+                "Backend Development, Cybersecurity and Graphic Design, built for learners across Africa."
             ),
-            "areaServed": "NG",
+            "areaServed": {"@type": "Place", "name": "Africa"},
             "sameAs": _same_as(),
         },
         {

@@ -175,7 +175,7 @@ def llms_txt(request):
         "# Code Secure Academy",
         "",
         "> Practical, cohort-based tech training in Frontend Development, Backend Development, "
-        "Cybersecurity and Graphic Design, built for Nigeria. Students enroll in a track, join a "
+        "Cybersecurity and Graphic Design, built for learners across Africa. Students enroll in a track, join a "
         "cohort and learn by building.",
         "",
         "## Tracks and upcoming cohorts",
